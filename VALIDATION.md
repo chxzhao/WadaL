@@ -1,0 +1,9 @@
+# Replication checks for the first version of the paper
+
+- The numerical targets are the Monte Carlo experiments, rolling portfolio application and fitted portfolio designs.
+- Using the archived simulation summaries, the published-summary driver regenerated 15 LaTeX table fragments and 24 CSVs byte for byte. All 44,800 plotted curve points in the eight simulation figures matched. Independently reading the 11,200 saved simulation score batches yielded the reported rates, pairings, independent-null cutoffs and sensitivity summaries. Three published seeds were recomputed at the full budget of 199 refits and checked for all seven methods.
+- All six portfolio panels were reconstructed from the nine external French archives. The 54 stored array fingerprints matched. The six empirical/fitted tables were reconstructed byte for byte from the archived intermediate records held outside this repository; the four figures matched the reference render at 1.5x. These include the 200 cross-sectional alpha medians, all 70 fitted-null size cells and 80 fitted-power points with their confidence intervals.
+- A public R-function check used a 100-asset, 180-month FF5 investment window ending in December 2007. The WadaL and adaL combined probabilities from all 999 refits agreed with the paper to within 1e-12. A second FF5 investment window ending in December 2025 was recomputed in the empirical driver; all seven methods matched. An independent fitted panel reproduced both adaptive probabilities for 15 alternatives. Automated R tests use generated panels, including a non-Gaussian example with more assets than dates.
+- A fresh rerun of every bootstrap draw for every simulation design and rolling window was not performed for this release. Full-budget drivers and checkpoints are included to run that calculation.
+
+The market inputs and the empirical outputs used for these comparisons are not distributed. The empirical guide gives the source links and vintage checks.

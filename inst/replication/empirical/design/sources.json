@@ -1,0 +1,117 @@
+{
+  "files": {
+    "49_Industry_Portfolios": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip",
+      "zip_sha256": "d1a3b0b9896e1e633ed2aa85e24ca144d7998f8ab2ff344e2379383ebeb7b836",
+      "csv_sha256": "633958bf36d25da6d95876bfc468536029db600c32c65b7a3e0f7fba59a04609"
+    },
+    "100_Portfolios_ME_OP_10x10": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/100_Portfolios_ME_OP_10x10_CSV.zip",
+      "zip_sha256": "56c7d2288b3bb182bd47dcea4e40e4f5526d80d907adecf57c85f263c3c931a8",
+      "csv_sha256": "b6418af36e6f3ea0ac7c09bcfa7f66d8d804e35236f36f06d857b6759ffa0810"
+    },
+    "100_Portfolios_ME_INV_10x10": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/100_Portfolios_ME_INV_10x10_CSV.zip",
+      "zip_sha256": "24539931d7d0ffe19d82445799f9d1f439c048539785f35b5230f602a5f12e56",
+      "csv_sha256": "0e08feca39d90c3df7d5a34031486d8c348d02c70fe5170c909d0e4692d9b818"
+    },
+    "F-F_Research_Data_Factors": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "zip_sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+      "csv_sha256": "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb"
+    },
+    "F-F_Research_Data_5_Factors_2x3": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "zip_sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+      "csv_sha256": "0028f2f3b9f634c34a2bdc0e67dc1e6fc22a2ef18b77177a7926635a785330dd"
+    },
+    "25_Portfolios_5x5": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+      "zip_sha256": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557",
+      "csv_sha256": "9b415bb1041a4f619a6ee43aa3aaaf4cf86685f6e2998a8c713150a0b19b776b"
+    },
+    "25_Portfolios_ME_OP_5x5": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_OP_5x5_CSV.zip",
+      "zip_sha256": "8315899edcbd6497ca0e1cdcb173c3f97c2d9b3be5fb22fbb2adbf5c16e5ed88",
+      "csv_sha256": "1fd31cebb5bc9b5a0d2a76722b06d9a1d4a71430472c49b0fe59bf2fd08f2031"
+    },
+    "25_Portfolios_ME_INV_5x5": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_INV_5x5_CSV.zip",
+      "zip_sha256": "b9743e512cbd8daa4ce417bf5e14d8d9ed2dfda3584ce3c9df1ad283238b1889",
+      "csv_sha256": "9bd6ec6c4cb32b28cb4811e44c738dc5db8813c5c522d3267e7a8647613d27e8"
+    },
+    "25_Portfolios_ME_Prior_12_2": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_12_2_CSV.zip",
+      "zip_sha256": "771c7ffd401b4b1b1278690832ea6f0634cfec25055d6ea746ad96f80ec66061",
+      "csv_sha256": "54749157eeb9ece9b7e5a5a8f826a8bafdd86d5cff3bb2def6095b5fb8938dbc"
+    }
+  },
+  "analysis_arrays_sha256": {
+    "SizeOP100_EW": {
+      "dates": "ee3ad01122468050dfd0e1c22fe7c09db78e13244e84b5bfea3cc57033c2af2a",
+      "assets": "c4fa84954d230385bf9f72474ee4b6b96d3729c6ab5dc02b718b9dce2e24cec3",
+      "returns": "67d3589b84b643b36910e0ee915d942ee29da5a4d53386ed1f39fafda81ada8a",
+      "F3": "bcce1a08de7e9852945c7891c73813449f9d24a503f278bff159ffa2129cb4dc",
+      "F5": "26668dfa531d5850687aaf89faddf6db53a94910804edfd9d2b07f84934110da",
+      "RF3": "ccc50542ac90bfe146036aeb3c371f15733854e76dd648732dbd2514830a9bb1",
+      "RF5": "ccc50542ac90bfe146036aeb3c371f15733854e76dd648732dbd2514830a9bb1",
+      "Y3": "c8cc087ebb44d592ceb81cf519c0a682ba98a7ecd6a1882897169b67fac49b3f",
+      "Y5": "c8cc087ebb44d592ceb81cf519c0a682ba98a7ecd6a1882897169b67fac49b3f"
+    },
+    "SizeOP100_VW": {
+      "dates": "ee3ad01122468050dfd0e1c22fe7c09db78e13244e84b5bfea3cc57033c2af2a",
+      "assets": "c4fa84954d230385bf9f72474ee4b6b96d3729c6ab5dc02b718b9dce2e24cec3",
+      "returns": "1c1321456d9d68db980f65c7846b5446c0b01555b39f5e70e19aded22a27d3a0",
+      "F3": "bcce1a08de7e9852945c7891c73813449f9d24a503f278bff159ffa2129cb4dc",
+      "F5": "26668dfa531d5850687aaf89faddf6db53a94910804edfd9d2b07f84934110da",
+      "RF3": "ccc50542ac90bfe146036aeb3c371f15733854e76dd648732dbd2514830a9bb1",
+      "RF5": "ccc50542ac90bfe146036aeb3c371f15733854e76dd648732dbd2514830a9bb1",
+      "Y3": "25102cd1ebb64bc64e43c8e16eb8edf746797eb354b923094cb038fd2dd56cb8",
+      "Y5": "25102cd1ebb64bc64e43c8e16eb8edf746797eb354b923094cb038fd2dd56cb8"
+    },
+    "SizeInv100_EW": {
+      "dates": "3bce87b3bb2aaffcd5af74b40d615d6af2a1692eba809146fa4a629cf52938d1",
+      "assets": "8cf7b0e4d501eba13cdab30df8f0879a8147b3a8da434fd2b7f207a6ff4e27cb",
+      "returns": "4f5df0a7c9d21e8c5ce935d19dc330ee561eafd01bbceff4aba626403221a927",
+      "F3": "bbf1374446fea07a180b23ea551b5c33fd67114a57abe4e7fa6c87de13e5f53c",
+      "F5": "d8a5c09d274d97ef965bc9353257440ca11f59beb7cfcc83f7fcf8fa27040c6d",
+      "RF3": "886abfc3a1e9425183f9650f22cce26e7cb55bb9cdbd7276649113354e6636a1",
+      "RF5": "886abfc3a1e9425183f9650f22cce26e7cb55bb9cdbd7276649113354e6636a1",
+      "Y3": "bff06372bb12213243ef15d2701284c25a2f1eb9ac82b02c94347ebbebde07a5",
+      "Y5": "bff06372bb12213243ef15d2701284c25a2f1eb9ac82b02c94347ebbebde07a5"
+    },
+    "SizeInv100_VW": {
+      "dates": "3bce87b3bb2aaffcd5af74b40d615d6af2a1692eba809146fa4a629cf52938d1",
+      "assets": "8cf7b0e4d501eba13cdab30df8f0879a8147b3a8da434fd2b7f207a6ff4e27cb",
+      "returns": "b5bd68fb916946fd96f396a3637a5ca4c1eca214ac53cf70f112c8ca44d2df3e",
+      "F3": "bbf1374446fea07a180b23ea551b5c33fd67114a57abe4e7fa6c87de13e5f53c",
+      "F5": "d8a5c09d274d97ef965bc9353257440ca11f59beb7cfcc83f7fcf8fa27040c6d",
+      "RF3": "886abfc3a1e9425183f9650f22cce26e7cb55bb9cdbd7276649113354e6636a1",
+      "RF5": "886abfc3a1e9425183f9650f22cce26e7cb55bb9cdbd7276649113354e6636a1",
+      "Y3": "5ddade7973cdc163dc79192f64caa5e260c2d2c17481f4ddd2b57c223dae781e",
+      "Y5": "5ddade7973cdc163dc79192f64caa5e260c2d2c17481f4ddd2b57c223dae781e"
+    },
+    "Industry49_VW": {
+      "dates": "8e78dfcd4473c095d7f7c9f5f6ee4e6fe5184af50cc44fdd7d8475fa371c148d",
+      "assets": "da7448f4f40e19fbc68496af3deed98c011948d6fa64736c620b0c2d6428ee01",
+      "returns": "7fcba04da141880c9f3ae81965211fa999f9032e171a453c3c3b044249f395c9",
+      "F3": "b3db9c6ae99addf9b2782f17d61ad68dfb3e29cc9b058489e461716d42700160",
+      "F5": "cfc2287c3d21c6594f59db08d2c3d1f1f691bf56f11297e7721247b524154800",
+      "RF3": "c6dc9fa16a7e69a7785f7af9f568349d083220b4229ca7a6fc9c25c5c7551d3c",
+      "RF5": "c6dc9fa16a7e69a7785f7af9f568349d083220b4229ca7a6fc9c25c5c7551d3c",
+      "Y3": "6bf57f13c8d44ffa259ccc4a9685b98c128f90e1e0f5246973b5c031e2b7bb57",
+      "Y5": "6bf57f13c8d44ffa259ccc4a9685b98c128f90e1e0f5246973b5c031e2b7bb57"
+    },
+    "Characteristic100_VW": {
+      "dates": "3bce87b3bb2aaffcd5af74b40d615d6af2a1692eba809146fa4a629cf52938d1",
+      "assets": "a0cf7b6ce836f5a7303caba3fadd1815b737646c0ffb0a053f6ca6a7e1284583",
+      "returns": "78fd760dd61358535b3730b82b8a7c48ddc76f26fa7b40e2bdfd623ca2e5a78c",
+      "F3": "bbf1374446fea07a180b23ea551b5c33fd67114a57abe4e7fa6c87de13e5f53c",
+      "F5": "d8a5c09d274d97ef965bc9353257440ca11f59beb7cfcc83f7fcf8fa27040c6d",
+      "RF3": "886abfc3a1e9425183f9650f22cce26e7cb55bb9cdbd7276649113354e6636a1",
+      "RF5": "886abfc3a1e9425183f9650f22cce26e7cb55bb9cdbd7276649113354e6636a1",
+      "Y3": "f1961199256181f57df924d097d81b081de39eaa5c0f3cf2b7a244d40995c723",
+      "Y5": "f1961199256181f57df924d097d81b081de39eaa5c0f3cf2b7a244d40995c723"
+    }
+  }
+}

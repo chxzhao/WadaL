@@ -1,0 +1,9 @@
+#!/bin/sh
+# Apple Accelerate supplies the BLAS/LAPACK used by the production solver on
+# macOS. On Unix use the libraries, including the Fortran runtime, selected by R.
+set -eu
+case "$(uname -s)" in
+  Darwin) math_libs='-framework Accelerate' ;;
+  *) math_libs='$(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS)' ;;
+esac
+sed "s|@MATH_LIBS@|$math_libs|" src/Makevars.in > src/Makevars

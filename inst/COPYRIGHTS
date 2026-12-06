@@ -1,0 +1,7 @@
+src/QUIC.cpp and src/QUIC.h derive from QUIC 1.2, originally coded by
+Cho-Jui Hsieh and improved by Matyas A. Sustik, released under GPL version 3.
+The copy used for the simulation engine includes the original license text,
+reproduced in QUIC-LICENSE. The R adaptation in src/QUIC.cpp calls the LAPACK
+symbols exported by R and uses a local deterministic coordinate shuffle to
+avoid changing the caller's RNG. The log-determinant objective, off-diagonal
+penalty and identity initialization are unchanged.

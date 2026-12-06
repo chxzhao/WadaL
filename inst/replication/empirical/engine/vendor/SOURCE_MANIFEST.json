@@ -1,0 +1,22 @@
+{
+  "unchanged_vendor_files": {
+    "baseengine.py": {
+      "sha256": "32f51668497e13444fac63d0fb321d898aba4a31cbecdaa5730a04d4a4caa844"
+    },
+    "engine_quic/LICENSE": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "engine_quic/QUIC.C": {
+      "sha256": "b28fd0278b0e8e0d28fd09d17b11d94345f5344adb23729a647006e955970cf8"
+    },
+    "engine_quic/QUIC.h": {
+      "sha256": "14891e16acbc37a9fc1edc9e1418cdb4ef92318889d11ceae5de16b495b51583"
+    },
+    "glasso_components.py": {
+      "sha256": "97fc2fe3d715cc7c62a13420a887ab08da6aa733b7d536ec5c56815344060bbf"
+    },
+    "simulation_core.py": {
+      "sha256": "7867a95984c0c0afd03f9ee884a34ca8e16ac795b64482e360ff548a7a021a50"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "Section 3, Monte Carlo experiments with empirical upper tails at every candidate order",
+  "master_seed": 20261120,
+  "B": 199,
+  "aggregate_sha256": {
+    "calibration_cutoffs.csv.gz": "199b1789d66d7ae6973c41b0313ff0b74e8c67fbea9d1b8adc5ee3dbc1831562",
+    "calibration_sensitivity_differences.csv.gz": "f3e7921a00fff770e18321b83d9223c6fbbad18112c5cdb78beb1ee57e4b5869",
+    "paired.csv.gz": "05ab1e5cd90c5425aee9a3639c7bf557531a50043b68b1aa3f11dcf7c5d8a7c6",
+    "rates.csv.gz": "570e79cf8ba2c81a447d0a12e696998ba3214b27b875a5d640ade8b6e9daf16d"
+  },
+  "machine_epsilon_aggregate_sha256": {
+    "calibration_cutoffs.csv.gz": "199b1789d66d7ae6973c41b0313ff0b74e8c67fbea9d1b8adc5ee3dbc1831562",
+    "calibration_sensitivity_differences.csv.gz": "f3e7921a00fff770e18321b83d9223c6fbbad18112c5cdb78beb1ee57e4b5869",
+    "paired.csv.gz": "05ab1e5cd90c5425aee9a3639c7bf557531a50043b68b1aa3f11dcf7c5d8a7c6",
+    "rates.csv.gz": "570e79cf8ba2c81a447d0a12e696998ba3214b27b875a5d640ade8b6e9daf16d"
+  },
+  "bootstrap_seed_checks": "First replications of frozen synthetic panels, with p-values for the seven columns PY, MAX, COM, MAX2, max-k, adaL, WadaL."
+}

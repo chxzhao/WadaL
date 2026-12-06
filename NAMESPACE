@@ -1,0 +1,8 @@
+useDynLib(WadaL, .registration = TRUE, .fixes = "C_")
+export(wadal_test)
+export(wadal_orders)
+export(wadal_empirical_p)
+export(wadal_cauchy)
+importFrom(stats, setNames)
+export(reproduce_simulation)
+export(reproduce_empirical)

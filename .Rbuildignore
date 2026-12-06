@@ -1,0 +1,8 @@
+^\.git$
+^\.gitignore$
+^\.github$
+^README\.zh-CN\.md$
+^REPRODUCTION\.md$
+^requirements-python\.txt$
+^CITATION\.cff$
+^VALIDATION\.md$

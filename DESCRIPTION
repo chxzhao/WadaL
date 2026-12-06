@@ -1,0 +1,21 @@
+Package: WadaL
+Type: Package
+Title: Adaptive Whitened L-Statistic Tests for Factor Pricing Models
+Version: 0.1.0
+Authors@R: c(person("Chenxi", "Zhao", role = c("aut", "cre"),
+                    email = "chxzhao@mail.nankai.edu.cn"),
+             person("Cho-Jui", "Hsieh", role = "ctb", comment = "QUIC solver"),
+             person("Matyas A.", "Sustik", role = "ctb", comment = "QUIC solver"))
+Description: Joint tests of pricing errors in linear factor models using
+    ranked squared intercept scores with or without estimated whitening.
+    Complete residual wild-bootstrap refits calibrate all candidate orders.
+    Functions and replication workflows accompany the paper "Adaptive
+    Whitened L-Statistic Tests for High-Dimensional Factor Pricing Models".
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+NeedsCompilation: yes
+URL: https://github.com/chxzhao/WadaL
+BugReports: https://github.com/chxzhao/WadaL/issues
+SystemRequirements: C++ compiler; Python 3.10, NumPy, SciPy, pandas, Matplotlib,
+    threadpoolctl and BLAS/LAPACK for the optional replication workflows
