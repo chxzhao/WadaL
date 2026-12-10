@@ -88,6 +88,34 @@ def tables(out):
     for script in sorted((SOURCE/'format').glob('*.py')):
         subprocess.run([sys.executable,str(script)],check=True)
 
+def ff5_cases(cases, include_value_weighted=False):
+    from paper import comparison_window
+    matched = [c for c in cases if comparison_window(c)]
+    if len(matched) != 434:
+        raise ValueError("Expected 217 monthly FF5 windows for each equal-weighted sort")
+    if include_value_weighted:
+        annual = [c for c in cases if c['family'] == 'SizeInv100_VW' and c['model'] == 'FF5'
+                  and c['T'] == 180 and 'annual_common_1993' in c['roles']]
+        if len(annual) != 19:
+            raise ValueError("Expected 19 value-weighted year-end windows")
+        matched.extend(annual)
+    return sorted(matched, key=lambda c: (c['family'], c['end']))
+
+
+def comparisons(out, cases, workers, *, solver=False, compute=True):
+    sys.path.insert(0, str(SOURCE / 'comparisons'))
+    selected = ff5_cases(cases, include_value_weighted=not solver)
+    if compute:
+        perform([('market', c) for c in selected], workers, out)
+    completed = list(records(out, 'market', selected))
+    if solver:
+        from solver import run
+        run(out, completed, workers)
+    else:
+        from financial import run
+        run(out, completed)
+
+
 def label_run(out):
     files=[SOURCE/'run.py',*sorted((SOURCE/'engine').rglob('*.py')),*sorted((SOURCE/'design').rglob('*.py')),SOURCE/'design/sources.json',out/'data_fingerprints.json']
     h=hashlib.sha256()
@@ -99,7 +127,7 @@ def label_run(out):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('stage',choices=['all','prepare','market','fitted','diagnostics','tables','smoke'])
+    ap.add_argument('stage',choices=['all','prepare','market','fitted','diagnostics','tables','comparisons','solver','smoke'])
     ap.add_argument('--output-dir',type=Path,required=True);ap.add_argument('--raw-dir',type=Path)
     ap.add_argument('--workers',type=int,default=1);ap.add_argument('--allow-revised-data',action='store_true')
     ap.add_argument('--case',help='Run one named market or fitted case at its published budget')
@@ -113,7 +141,15 @@ def main():
         prepare(out,args.raw_dir,args.allow_revised_data)
         print('Six panel datasets prepared',flush=True)
         if args.stage=='prepare': return
-    if args.stage=='tables': tables(out); return
+    if args.stage == 'tables':
+        tables(out)
+        if (out / 'comparison_banks').is_dir():
+            stage_engine(out)
+            from design.calendar import tasks
+            comparisons(out, tasks(out)[0], args.workers, compute=False)
+        else:
+            print("To add Tables 5 and S18, run the comparisons stage with prepared French inputs.")
+        return
     stage_engine(out)
     if args.stage=='smoke':
         import numpy as np
@@ -131,11 +167,13 @@ def main():
         print(out/'jobs'/args.stage/(args.case+'.json'))
         return
     if args.stage in ('all','market'): market(out,m,args.workers)
+    if args.stage in ('all','comparisons'): comparisons(out,m,args.workers)
+    if args.stage in ('all','solver'): comparisons(out,m,args.workers,solver=True)
     if args.stage in ('all','fitted'): fitted(out,c,args.workers)
     if args.stage in ('all','diagnostics'):
         if not (out/'results/combined/market_pvalues.csv').exists():
             ap.error('Run the market stage in the same output directory before diagnostics.')
         diagnostics(out,m,args.workers)
-    if args.stage=='all': tables(out)
+    if args.stage == 'all': tables(out)
 
 if __name__=='__main__': main()

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import numpy as np
 from scipy import linalg
 from threadpoolctl import threadpool_limits
@@ -33,7 +34,32 @@ def upper(observed,bank,N,T):
     c=np.mean(np.tan(np.pi*(.5-np.clip(count/(B+1),eps,1-eps))))
     return count,float(np.arctan2(1.,c)/np.pi)
 
-def fit(Y,F,B,seed,c=1.5):
+def comparison_window(case):
+    return (case['model'] == 'FF5' and case['T'] == 180 and
+            'primary_monthly' in case['roles'] and
+            case['family'] in ('SizeInv100_EW', 'SizeOP100_EW'))
+
+
+def save_comparison_bank(path, native, arrays):
+    # Save only the evidence used for the paired-window and solver checks.
+    keys = ('orders', 'observed_raw', 'observed_white', 'white_observed_sums',
+            'white_bank', 'raw_observed_sums', 'raw_bank', 'solver_KKT')
+    evidence = {key: arrays[key] for key in keys}
+    meta = native['meta']
+    for key in ('seed', 'B', 'penalty', 'data_sha256', 'factor_sha256', 'sign_sha256'):
+        evidence[key] = meta[key]
+    evidence['observed_kkt'] = native['observed_glasso']['KKT']
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        try:
+            np.savez_compressed(tmp, **evidence)
+        except BaseException:
+            os.unlink(tmp.name)
+            raise
+    os.replace(tmp.name, path)
+
+
+def fit(Y,F,B,seed,c=1.5,comparison_bank=None):
     native,a=wild_engine.evaluate(Y,F,B=B,seed=seed,penalty_scale=c,save_arrays=True)
     T,N=Y.shape
     p={k:float(native['pvalues'][k]) for k in ('PY','MAX','COM','max-k')}
@@ -48,6 +74,8 @@ def fit(Y,F,B,seed,c=1.5):
             row.update({side+'_observed':float(obs[ix]),side+'_cutoff':float(cutoff[ix]),
                         side+'_tail_numerator':int(count[ix]),side+'_component_p':float(count[ix]/(B+1))})
     p['WMAX_GL_wild']=float((1+np.sum(np.max(a['white_coordinates']**2,axis=1)>=np.max(a['observed_white']**2)))/(B+1))
+    if comparison_bank is not None:
+        save_comparison_bank(comparison_bank, native, a)
     return p,a,list(u.values())
 
 def atomic_json(path,obj):
@@ -94,10 +122,15 @@ def compute(job):
             for c in (1,2):
                 value['WadaL_p_c'+str(c)]=fit(Y,F,999,t['seed'],c)[0]['WadaL_E']
         else:
-            p,a,components=fit(Y,F,t['B'],t['seed'])
+            bank = None
+            if kind == 'market' and comparison_window(t):
+                bank = ROOT / 'comparison_banks' / (t['id'] + '.npz')
+            p,a,components=fit(Y,F,t['B'],t['seed'],comparison_bank=bank)
             row={k:t[k] for k in ('id','family','model','T','start','end','seed','B')}
             row.update(N=Y.shape[1],roles=json.dumps(t['roles'],separators=(',',':')),start_date=str(z['dates'][ix][0]),end_date=str(z['dates'][ix][-1]),**p)
             value={'row':row,'components':[dict(id=t['id'],**c) for c in components]}
+            if bank is not None:
+                value['comparison_bank_sha256'] = hashlib.sha256(bank.read_bytes()).hexdigest()
             if 'primary_monthly' in t['roles']:
                 alphas=a['observed_alpha'].reshape(10,10)
                 value['spread']={k:row[k] for k in ('id','family','model','T')}

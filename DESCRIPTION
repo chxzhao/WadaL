@@ -1,7 +1,7 @@
 Package: WadaL
 Type: Package
 Title: Adaptive Whitened L-Statistic Tests for Factor Pricing Models
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(person("Chenxi", "Zhao", role = c("aut", "cre"),
                     email = "chxzhao@mail.nankai.edu.cn"),
              person("Cho-Jui", "Hsieh", role = "ctb", comment = "QUIC solver"),

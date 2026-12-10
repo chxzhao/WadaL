@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the Monte Carlo experiments in section 3 and supplement S1."""
+"""Reproduce the Monte Carlo experiments in Section 3 and Appendix G.1."""
 import argparse
 import hashlib
 import json
@@ -98,7 +98,27 @@ def verify_checksums(folder, expected):
 def subprocess_python(script, *args):
     subprocess.run([sys.executable,str(ROOT/'tools'/script), *map(str,args)],check=True)
 
+def write_signal_energy(out, n=200):
+    import csv
+    import numpy as np
+    from design import covariance
+    with (out / "signal_energy.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["model", "N", "support", "whitened", "marginal", "ratio"])
+        for model in (1, 3):
+            # These two covariance designs are deterministic.
+            parts = covariance(None, n, model, return_parts=True)
+            precision = parts["precision"]
+            diagonal = np.trace(precision)
+            off_diagonal = np.sum(precision) - diagonal
+            marginal = np.mean(1 / parts["d"])
+            for m in range(1, n + 1):
+                whitened = diagonal / n + (m - 1) * off_diagonal / (n * (n - 1))
+                writer.writerow([model, n, m, whitened, marginal, whitened / marginal])
+
+
 def render(source, out):
+    write_signal_energy(out)
     subprocess_python('render.py',source,out)
     subprocess_python('plot_figures.py',out)
     subprocess_python('check_outputs.py',out)

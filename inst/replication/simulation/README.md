@@ -1,6 +1,10 @@
 # Monte Carlo experiments
 
-This module reproduces section 3 and supplement S1 of the paper. The immutable inputs in `published/` are counts and summaries from synthetic experiments. The fitted-portfolio experiments in S3 belong to the empirical replication.
+This module reproduces Section 3 and Appendix G.1 of the paper. The immutable inputs in `published/` are counts and summaries from synthetic experiments. The fitted-portfolio experiments in Appendix G.3 belong to the empirical replication.
+
+## Signal energy
+
+`WadaL::wadal_signal_energy(model = c(1, 3), N = 200, support = c(1, 200))` gives the four endpoints in Section 3 using the population covariance and the inclusion probabilities of a uniformly sampled support. Specify `support = 1:200` for the complete curves. Through either the R or Python driver, `published`, `collect` and the complete `full` run also write `signal_energy.csv`.
 
 ## Run from R
 

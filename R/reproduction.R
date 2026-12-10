@@ -57,7 +57,7 @@ reproduce_simulation <- function(output_dir, mode = c("published", "smoke", "ful
 }
 
 reproduce_empirical <- function(output_dir, stage = c("smoke", "prepare", "market", "fitted",
-                                "diagnostics", "tables", "all"), raw_dir = NULL, workers = 1L,
+                                "diagnostics", "tables", "comparisons", "solver", "all"), raw_dir = NULL, workers = 1L,
                                 allow_revised_data = FALSE, case = NULL,
                                 python = Sys.getenv("WADAL_PYTHON", "python3")) {
   stage <- match.arg(stage)
